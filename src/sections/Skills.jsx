@@ -4,10 +4,12 @@ const skillGroups = [
   {
     number: "01",
     title: "Programming",
-    description: "Languages I use to build applications and intelligent systems.",
+    description: "Languages I use for software, data analysis and automation.",
     skills: [
       "Python",
-      "java",
+      "Java",
+      "SQL",
+      "Bash",
       "R",
       "JavaScript",
     ],
@@ -16,14 +18,13 @@ const skillGroups = [
   {
     number: "02",
     title: "AI & Machine Learning",
-    description: "Technologies used for developing intelligent solutions.",
+    description: "Models for classifying images, analysing text and making predictions.",
     skills: [
       "Machine Learning",
-      "AI",
       "Deep Learning",
       "NLP",
       "Computer Vision",
-      "Scikit-learn",
+      "scikit-learn",
       "TensorFlow",
       "PyTorch",
     ],
@@ -68,17 +69,19 @@ const skillGroups = [
       "Docker",
       "Kubernetes",
       "Jenkins",
-      "CI/CD",
+      "GitLab CI/CD",
+      "Azure DevOps",
       "Grafana",
-       "Prometheus",
-       "CircleCI",
+      "Splunk",
+      "Prometheus",
+      "CircleCI",
     ],
   },
 
   {
     number: "06",
     title: "IoT & Edge AI",
-    description: "Building intelligent systems that connect software with hardware.",
+    description: "Hardware and tools for sensing, monitoring and on-device analysis.",
     skills: [
       "ESP32",
       "Arduino",
@@ -102,17 +105,7 @@ function Skills() {
 
         <div className="skills-header">
 
-          <h2>
-            Tools I use to
-            <span> build ideas.</span>
-          </h2>
-
-          <p>
-            A growing technical toolkit across artificial intelligence,
-            software development, data science, DevOps and intelligent
-            connected systems.
-          </p>
-
+          <h2>My technical <span>toolkit.</span></h2>
         </div>
 
         <div className="skills-grid">
@@ -122,31 +115,25 @@ function Skills() {
             <motion.div
               className="skill-card"
               key={group.title}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 16 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{
                 duration: 0.5,
-                delay: index * 0.08,
+                delay: (index % 2) * 0.06,
               }}
             >
-
               <div className="skill-number">
                 {group.number}
               </div>
-
               <h3>{group.title}</h3>
-
               <p>{group.description}</p>
-
               <div className="skill-tags">
-
                 {group.skills.map((skill) => (
                   <span key={skill}>
                     {skill}
                   </span>
                 ))}
-
               </div>
 
             </motion.div>

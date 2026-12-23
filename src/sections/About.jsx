@@ -1,81 +1,48 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin } from "lucide-react";
-
 import { portfolioData } from "../data/portfolioData";
 
 function About() {
+  const [masters] = portfolioData.education;
   return (
     <section id="about" className="content-section">
       <div className="section-container">
-
         <div className="section-label">
           <span>01</span>
-          <p>ABOUT ME</p>
+          <p>About me</p>
         </div>
-
         <div className="about-grid">
-
-          <motion.div
-            className="about-heading"
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2>
-              Building intelligent
-              <span> systems for the real world.</span>
-            </h2>
-
+          <div className="about-heading">
+            <h2>From circuits <span>to software.</span></h2>
             <div className="about-location">
-              <MapPin size={16} />
+              <MapPin aria-hidden="true" size={16} />
               <span>{portfolioData.location}</span>
             </div>
-          </motion.div>
-
+          </div>
           <motion.div
             className="about-content"
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ y: 16 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true }}
           >
-
-            <p>
-              I'm Aravinth Kanagaraj, an AI/ML and software developer
-              currently pursuing an MSc in Artificial Intelligence
-              & Robotics.
+            <p className="about-lead">
+              I’m Aravinth, an AI engineer and the founder of GenData Tech.
+              My background in electronics still shapes the way I build software.
             </p>
-
             <p>
-              I have a B.Tech background in Artificial Intelligence &
-              Data Science and a strong interest in building practical
-              intelligent systems using machine learning, deep learning,
-              computer vision, natural language processing and robotics.
+              I’m currently pursuing an {masters.degree} at {masters.institution}.
+              I’m interested in how teams use data to make decisions about the
+              products they build.
             </p>
-
             <p>
-              My projects span AI applications, computer vision,
-              NLP, software development, IoT and Edge AI. I enjoy
-              taking an idea from a concept and turning it into a
-              working system through experimentation, development
-              and deployment.
+              At GenData Tech, I develop software and teach students how to
+              turn their ideas into working applications.
             </p>
-
-            <p>
-              Alongside my technical work, I'm building
-              <strong> GenData Tech</strong>, a technology initiative
-              focused on AI, software development,  Web Development,
-              IoT and practical technical training.
-            </p>
-
-            <a href="#startup" className="text-link">
-              Explore GenData Tech
-              <ArrowUpRight size={17} />
+            <a href="#education" className="text-link">
+              View my education <ArrowUpRight aria-hidden="true" size={17} />
             </a>
-
           </motion.div>
-
         </div>
-
       </div>
     </section>
   );

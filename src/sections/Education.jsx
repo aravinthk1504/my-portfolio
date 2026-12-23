@@ -1,128 +1,50 @@
 import { motion } from "framer-motion";
-import { GraduationCap, ArrowUpRight } from "lucide-react";
+import { GraduationCap } from "lucide-react";
+import { portfolioData } from "../data/portfolioData";
 
 function Education() {
   return (
     <section id="education" className="content-section">
       <div className="section-container">
-
         <div className="section-label">
           <span>02</span>
-          <p>EDUCATION</p>
+          <p>Education</p>
         </div>
-
         <div className="education-layout">
-
           <div className="education-intro">
-            <h2>
-              Learning that
-              <span> drives innovation.</span>
-            </h2>
-
+            <h2>My academic <span>background.</span></h2>
             <p>
-              My academic journey combines artificial intelligence,
-              data science, robotics and intelligent systems, with a
-              focus on applying technology to real-world problems.
+              My studies started with electrical circuits and electronics.
+              I moved into machine learning to explore what software can
+              learn from the data those systems collect.
             </p>
           </div>
-
           <div className="education-list">
-
-            {/* Current Master's */}
-            <motion.div
-              className="education-card education-current"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <div className="education-icon">
-                <GraduationCap size={25} />
-              </div>
-
-              <div className="education-details">
-
-                <div className="education-status">
-                  CURRENTLY PURSUING
+            {portfolioData.education.map((entry) => (
+              <motion.article
+                className="education-card"
+                key={entry.degree}
+                initial={{ y: 16 }}
+                whileInView={{ y: 0 }}
+                viewport={{ once: true }}
+              >
+                <div className="education-icon">
+                  <GraduationCap aria-hidden="true" size={25} />
                 </div>
-
-                <div className="education-year">
-                  MSc
+                <div className="education-details">
+                  {entry.status && <div className="education-status">{entry.status}</div>}
+                  {entry.year && <div className="education-year">{entry.year}</div>}
+                  <h3>{entry.degree}</h3>
+                  <p className="institution">{entry.institution}</p>
+                  {entry.affiliation && <p>{entry.affiliation}</p>}
+                  <div className="education-tags">
+                    {entry.tags.map((tag) => <span key={tag}>{tag}</span>)}
+                  </div>
                 </div>
-
-                <h3>
-                  MSc in Artificial Intelligence & Robotics
-                </h3>
-
-                <p className="institution">
-                  Berlin School of Business and Innovation, Berlin/ University of Creative Arts, London
-                </p>
-
-                <p>
-                  Currently pursuing postgraduate studies focused on
-                  artificial intelligence, robotics, intelligent systems,
-                  machine learning and emerging AI technologies.
-                </p>
-
-                <div className="education-tags">
-                  <span>Artificial Intelligence</span>
-                  <span>Robotics</span>
-                  <span>Machine Learning</span>
-                  <span>Intelligent Systems</span>
-                </div>
-
-              </div>
-
-              <ArrowUpRight className="card-arrow" size={22} />
-            </motion.div>
-
-            {/* Bachelor's */}
-            <motion.div
-              className="education-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-            >
-              <div className="education-icon">
-                <GraduationCap size={25} />
-              </div>
-
-              <div className="education-details">
-
-                <div className="education-year">
-                  2020 — 2024
-                </div>
-
-                <h3>
-                  B.Tech in Artificial Intelligence & Data Science
-                </h3>
-
-                <p className="institution">
-                  Arjun College of Technology, Coimbatore/ Anna University, Chennai
-                </p>
-
-                <p>
-                  Built a foundation in artificial intelligence,
-                  machine learning, data science, programming,
-                  software development and intelligent applications.
-                </p>
-
-                <div className="education-tags">
-                  <span>Artificial Intelligence</span>
-                  <span>Data Science</span>
-                  <span>Machine Learning</span>
-                  <span>Deep Learning</span>
-                </div>
-
-              </div>
-
-              <ArrowUpRight className="card-arrow" size={22} />
-            </motion.div>
-
+              </motion.article>
+            ))}
           </div>
-
         </div>
-
       </div>
     </section>
   );

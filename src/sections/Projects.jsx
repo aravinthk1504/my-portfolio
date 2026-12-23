@@ -1,187 +1,98 @@
 import { motion } from "framer-motion";
-import {
-    ArrowUpRight,
-    Globe,
-    Brain,
-    Eye,
-    MessageSquare,
-    Cpu,
-} from "lucide-react";
+import { ArrowUpRight, Brain, Eye, MessageSquare, Cpu, ChevronDown } from "lucide-react";
+import { FaGithub } from "react-icons/fa6";
 
+// Add a public github or demo URL only when it's ready to share.
 const projects = [
   {
-    number: "01",
-    category: "AI / MACHINE LEARNING",
+    category: "Machine learning",
     title: "Water Potability Prediction",
-    description:
-      "A machine learning application that predicts whether water is suitable for consumption based on physicochemical parameters.",
-    technologies: [
-      "Python",
-      "Scikit-learn",
-      "Flask",
-      "Pandas",
-      "NumPy",
-    ],
+    description: "A classifier that estimates water potability from sensor readings and chemical measurements.",
+    details: "I cleaned the water quality data, selected features and evaluated a Random Forest classifier. I used Flask to make the model’s prediction available through a web application.",
+    technologies: ["Python", "scikit-learn", "Flask", "Pandas", "NumPy"],
     icon: Brain,
-    github: "#",
-    demo: "#",
-    featured: true,
   },
-
   {
-    number: "02",
-    category: "COMPUTER VISION",
-    title: "AI Waste Classification using Transformers Neural Networks",
-    description:
-      "An image classification system designed to identify different categories of waste using deep learning and computer vision.",
-    technologies: [
-      "Python",
-      "TensorFlow",
-      "Transformer",
-      "OpenCV",
-      "Computer Vision",
-    ],
+    category: "Computer vision",
+    title: "Waste Classification with Transformers",
+    description: "An image classifier that sorts waste into recyclable, organic and hazardous categories.",
+    details: "I collected and labelled images, augmented the training data and used transfer learning to adapt a transformer model to the three waste categories.",
+    technologies: ["Python", "TensorFlow", "Transformers", "OpenCV"],
     icon: Eye,
-    github: "#",
-    demo: "#",
-    featured: true,
   },
-
   {
-    number: "03",
-    category: "IoT / EDGE AI",
-    title: "Intelligent Agriculture Monitoring",
-    description:
-      "An intelligent agriculture system combining ESP32 sensors, machine learning and IoT monitoring for crop health and automated irrigation.",
-    technologies: [
-      "ESP32",
-      "Edge Impulse",
-      "Blynk",
-      "IoT",
-      "Machine Learning",
-    ],
+    category: "IoT / Edge AI",
+    title: "Crop Health & Irrigation Monitoring",
+    description: "An ESP32 system for monitoring crop conditions and automating irrigation.",
+    details: "I connected field sensors to an ESP32, used Edge Impulse for local analysis and linked the device to Blynk so crop conditions could be checked remotely.",
+    technologies: ["ESP32", "Edge Impulse", "Blynk", "IoT"],
     icon: Cpu,
-    github: "#",
-    demo: "#",
-    featured: true,
   },
-
   {
-    number: "04",
-    category: "NLP",
+    category: "Natural language processing",
     title: "Text Summarization",
-    description:
-      "An NLP application designed to generate concise summaries from longer text content.",
-    technologies: [
-      "Python",
-      "NLP",
-      "Machine Learning",
-      "Text Processing",
-    ],
+    description: "A Python application that turns long passages into short summaries.",
+    details: "I built a text processing workflow to identify key information in a passage and present it in a shorter form that readers can scan before opening the full text.",
+    technologies: ["Python", "NLP", "Text Processing"],
     icon: MessageSquare,
-    github: "#",
-    demo: "#",
   },
-  
 ];
 
 function Projects() {
   return (
     <section id="projects" className="content-section projects-section">
       <div className="section-container">
-
-        {/* Section Header */}
         <div className="section-label">
           <span>05</span>
-          <p>SELECTED PROJECTS</p>
+          <p>Selected projects</p>
         </div>
-
         <div className="projects-header">
-          <div>
-            <h2>
-              Ideas turned into
-              <span> working systems.</span>
-            </h2>
-          </div>
-
-          <p>
-            A collection of projects across artificial intelligence,
-            machine learning, computer vision, NLP, software development
-            and intelligent IoT systems.
-          </p>
+          <h2>Projects <span>I’ve built.</span></h2>
         </div>
-
-        {/* Project Grid */}
         <div className="projects-grid">
           {projects.map((project, index) => {
             const Icon = project.icon;
-
             return (
               <motion.article
-                className={`project-card ${
-                  project.featured ? "featured-project" : ""
-                }`}
+                className="project-card"
                 key={project.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 16 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true }}
-                transition={{
-                  duration: 0.5,
-                  delay: index * 0.07,
-                }}
               >
                 <div className="project-top">
-                  <span className="project-number">
-                    {project.number}
-                  </span>
-
-                  <div className="project-icon">
-                    <Icon size={21} />
-                  </div>
+                  <span className="project-number">{String(index + 1).padStart(2, "0")}</span>
+                  <div className="project-icon"><Icon size={21} aria-hidden="true" /></div>
                 </div>
-
                 <div className="project-content">
-                  <span className="project-category">
-                    {project.category}
-                  </span>
-
+                  <span className="project-category">{project.category}</span>
                   <h3>{project.title}</h3>
-
                   <p>{project.description}</p>
-
                   <div className="project-tags">
-                    {project.technologies.map((technology) => (
-                      <span key={technology}>
-                        {technology}
-                      </span>
-                    ))}
+                    {project.technologies.map((tag) => <span key={tag}>{tag}</span>)}
                   </div>
                 </div>
-
-                <div className="project-footer">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <Globe size={16} />
-                    GitHub
-                  </a>
-
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Live Demo
-                    <ArrowUpRight size={16} />
-                  </a>
-                </div>
+                <details className="project-details">
+                  <summary>
+                    <span>Project details<span className="sr-only"> for {project.title}</span></span>
+                    <ChevronDown aria-hidden="true" size={18} />
+                  </summary>
+                  <p>{project.details}</p>
+                  {project.github?.startsWith("https://") && (
+                    <a className="text-link" href={project.github} target="_blank" rel="noreferrer">
+                      <FaGithub aria-hidden="true" /> GitHub
+                    </a>
+                  )}
+                  {project.demo?.startsWith("https://") && (
+                    <a className="text-link" href={project.demo} target="_blank" rel="noreferrer">
+                      Live demo <ArrowUpRight aria-hidden="true" size={16} />
+                    </a>
+                  )}
+                </details>
               </motion.article>
             );
           })}
         </div>
-
       </div>
     </section>
   );

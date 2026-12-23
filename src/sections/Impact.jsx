@@ -5,7 +5,7 @@ function Impact() {
   const stats = [
     {
       number: portfolioData.stats.projects,
-      label: "Projects Built",
+      label: "Personal Projects",
     },
     {
       number: portfolioData.stats.studentsTrained,
@@ -17,7 +17,7 @@ function Impact() {
     },
     {
       number: portfolioData.stats.experience,
-      label: "Years Experience",
+      label: "Years of Experience",
     },
   ];
 
@@ -29,10 +29,7 @@ function Impact() {
         <div className="section-intro">
           <p className="eyebrow">IMPACT</p>
 
-          <h2>
-            Turning knowledge into
-            <span> real-world impact.</span>
-          </h2>
+          <h2>My work <span>in numbers.</span></h2>
         </div>
 
         <div className="stats-grid">
@@ -41,8 +38,8 @@ function Impact() {
             <motion.div
               className="stat-card"
               key={stat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ y: 20 }}
+              whileInView={{ y: 0 }}
               viewport={{ once: true }}
               transition={{
                 duration: 0.5,
